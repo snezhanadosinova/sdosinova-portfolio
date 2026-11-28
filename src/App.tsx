@@ -364,7 +364,7 @@ export function App() {
         <div className="shell">
           <div className="footer-content">
             <div className="footer-purpose">
-              <p>I built this portfolio to share my personal frontend projects, including a React component library, a data visualization dashboard, and a browser game. Each project includes a short note on how I built it.</p>
+              <p>I built this portfolio to share my personal frontend projects, including a React component library, a data visualization dashboard, and two browser games. Each project includes a short note on how I built it.</p>
             </div>
             <ContactCard />
           </div>
