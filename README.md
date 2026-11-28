@@ -53,3 +53,9 @@ Edit `src/content.ts` for contact details, projects, experience, and skills. Pro
 The original PDF in `public/` is copied into the static build and includes the phone number printed on the CV. Replace the PDF with the version you want to share before publishing.
 
 Technology logos come from [Devicon](https://github.com/devicons/devicon/tree/v2.17.0) and [Simple Icons](https://github.com/simple-icons/simple-icons/tree/15.0.0). Technology symbols are from Lucide.
+
+## Analytics
+
+Add sdosinova.com as a website in Umami Cloud. Set its public Website ID as `VITE_UMAMI_WEBSITE_ID` in the Vercel Production environment, then redeploy. The tracker loads only on sdosinova.com in a production build with this variable set.
+
+Umami records page views, CV download clicks, project demo and repository clicks (with project IDs), contact clicks, and successful email copies. The visible-30s and visible-60s events mark cumulative time with the browser tab visible after the tracker loads.

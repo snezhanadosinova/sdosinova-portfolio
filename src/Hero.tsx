@@ -35,7 +35,7 @@ export function Hero() {
           </div>
           <div className="hero-actions flex flex-wrap gap-3">
             <a className="button primary" href="#projects">View projects <ArrowDown size={17} /></a>
-            <a className="button secondary" href={profile.cv} download><Download size={17} /> Download CV</a>
+            <a className="button secondary" href={profile.cv} download data-umami-event="download-cv"><Download size={17} /> Download CV</a>
           </div>
         </div>
         <ProjectIndex />

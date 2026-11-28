@@ -1,3 +1,4 @@
+import { startAnalytics } from './analytics'
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { App } from './App'
@@ -19,3 +20,5 @@ if (root.hasChildNodes()) {
 } else {
   createRoot(root).render(site)
 }
+
+startAnalytics()

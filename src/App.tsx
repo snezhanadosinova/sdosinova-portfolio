@@ -2,6 +2,7 @@ import { ArrowUp, ChartColumn, Check, CloudSun, Code2, Copy, Database, ExternalL
 import { useEffect, useState } from 'react'
 import { experience, profile, projects, skills, type Project } from './content'
 import { Hero } from './Hero'
+import { trackEvent } from './analytics'
 
 const sections = ['about', 'projects', 'experience', 'contact'] as const
 type Section = (typeof sections)[number]
@@ -133,12 +134,12 @@ function ProjectActions({ project }: { project: Project }) {
   return (
     <div className="project-links">
       {project.repository && (
-        <a className="button button-small secondary" href={project.repository} target="_blank" rel="noopener noreferrer" aria-label={project.title + ' on GitHub'}>
+        <a className="button button-small secondary" href={project.repository} data-umami-event="project-github" data-umami-event-project={project.id} target="_blank" rel="noopener noreferrer" aria-label={project.title + ' on GitHub'}>
           <Github size={17} aria-hidden="true" /> GitHub
         </a>
       )}
       {project.demo && (
-        <a className="button button-small primary" href={project.demo} target="_blank" rel="noopener noreferrer" aria-label={project.title + ' live demo'}>
+        <a className="button button-small primary" href={project.demo} data-umami-event="project-live-demo" data-umami-event-project={project.id} target="_blank" rel="noopener noreferrer" aria-label={project.title + ' live demo'}>
           <ExternalLink size={16} aria-hidden="true" /> Live demo
         </a>
       )}
@@ -236,6 +237,7 @@ function ContactCard() {
     try {
       await navigator.clipboard.writeText(profile.email)
       setCopyStatus('Email copied.')
+      trackEvent('copy-email')
     } catch {
       setCopyStatus('Select the email address to copy it manually.')
     }
@@ -246,7 +248,7 @@ function ContactCard() {
       <p className="contact-card-name">{profile.name}</p>
       <p className="contact-card-role">Frontend Developer</p>
       <div className="flex flex-wrap items-center gap-1">
-        <a className="contact-email" href={'mailto:' + profile.email}>{profile.email}</a>
+        <a className="contact-email" href={'mailto:' + profile.email} data-umami-event="contact-email">{profile.email}</a>
         <span className="contact-copy-control">
           <button className="contact-copy" type="button" onClick={copyEmail} aria-label="Copy email">
             <Copy size="1em" aria-hidden="true" />
@@ -255,10 +257,10 @@ function ContactCard() {
         </span>
       </div>
       <div className="contact-socials flex flex-wrap items-center gap-2">
-        <a className="contact-icon-link" href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+        <a className="contact-icon-link" href={profile.linkedin} data-umami-event="contact-linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
           <Linkedin size={16} aria-hidden="true" />
         </a>
-        <a className="contact-icon-link" href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+        <a className="contact-icon-link" href={profile.github} data-umami-event="contact-github" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
           <Github size={16} aria-hidden="true" />
         </a>
       </div>
@@ -278,9 +280,9 @@ function Contact() {
       <div className="shell contact-panel">
         <div><h2 id="contact-title">Let’s get in touch.</h2><p>I’m open to frontend and React developer opportunities.</p></div>
         <div className="contact-actions flex flex-wrap items-center gap-3">
-          <a className="button primary" href={'mailto:' + profile.email}><Mail size={18} aria-hidden="true" /> Email me</a>
-          <a className="button secondary" href={profile.linkedin} target="_blank" rel="noopener noreferrer"><Linkedin size={17} aria-hidden="true" /> LinkedIn</a>
-          <a className="button secondary" href={profile.github} target="_blank" rel="noopener noreferrer"><Github size={17} aria-hidden="true" /> GitHub</a>
+          <a className="button primary" href={'mailto:' + profile.email} data-umami-event="contact-email"><Mail size={18} aria-hidden="true" /> Email me</a>
+          <a className="button secondary" href={profile.linkedin} data-umami-event="contact-linkedin" target="_blank" rel="noopener noreferrer"><Linkedin size={17} aria-hidden="true" /> LinkedIn</a>
+          <a className="button secondary" href={profile.github} data-umami-event="contact-github" target="_blank" rel="noopener noreferrer"><Github size={17} aria-hidden="true" /> GitHub</a>
         </div>
       </div>
     </section>
