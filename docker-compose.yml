@@ -1,0 +1,23 @@
+services:
+  dev:
+    build:
+      context: .
+      target: development
+    ports:
+      - "127.0.0.1:5173:5173"
+    environment:
+      CHOKIDAR_USEPOLLING: "true"
+    volumes:
+      - ./src:/app/src:ro
+      - ./scripts:/app/scripts:ro
+      - ./public:/app/public:ro
+      - ./index.html:/app/index.html:ro
+  production:
+    profiles: [production]
+    build:
+      context: .
+      target: production
+      args:
+        SITE_URL: ${SITE_URL:-}
+    ports:
+      - "127.0.0.1:8080:8080"
